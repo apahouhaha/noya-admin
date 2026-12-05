@@ -12,6 +12,7 @@ import AdminRealtimeMonitor from './AdminRealtimeMonitor'
 import AdminGrowth from './AdminGrowth'
 import AdminHealth from './AdminHealth'
 import AdminPerf from './AdminPerf'
+import AdminNoyaPlusAppeals from './AdminNoyaPlusAppeals'
 
 const CYAN = '#00F2FF'
 const BG = '#050505'
@@ -57,6 +58,7 @@ export default function AdminPage() {
             { to: '/admin', label: '📊 Vue globale', exact: true },
             { to: '/admin/etablissements', label: '🏪 Établissements' },
             { to: '/admin/utilisateurs', label: '👥 Utilisateurs' },
+            { to: '/admin/noya-plus/reclamations', label: '✨ Réclamations NOYA+' },
             { to: '/admin/deployments', label: '📋 Déploiement' },
             { to: '/admin/pioneers', label: '⭐ Pionniers' },
             { to: '/admin/beta-testers', label: '🚀 Testeurs Bêta' },
@@ -89,6 +91,7 @@ export default function AdminPage() {
             <Route path="etablissements" element={<AdminEstablishments />} />
             <Route path="etablissements/:id" element={<AdminEstablishmentDetail />} />
             <Route path="utilisateurs" element={<AdminUsers />} />
+            <Route path="noya-plus/reclamations" element={<AdminNoyaPlusAppeals />} />
             <Route path="deployments" element={<AdminDeploymentRequests />} />
             <Route path="pioneers" element={<AdminPioneerLeads />} />
             <Route path="beta-testers" element={<AdminIosWaitlist />} />
