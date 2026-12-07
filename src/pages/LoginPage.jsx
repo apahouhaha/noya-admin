@@ -27,7 +27,7 @@ export default function LoginPage() {
     <div style={{ minHeight: '100vh', background: '#050505', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ background: '#0F0C1B', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, padding: 40, width: 380 }}>
         <div style={{ marginBottom: 32, textAlign: 'center' }}>
-          <div style={{ color: '#00F2FF', fontWeight: 900, fontSize: 22, letterSpacing: 1, marginBottom: 6 }}>NOYA ADMIN</div>
+          <div style={{ color: '#00F2FF', fontWeight: 900, fontSize: 22, letterSpacing: 1, marginBottom: 6 }}>NOYA LIVE ADMIN</div>
           <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: 13 }}>Accès réservé</div>
         </div>
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
