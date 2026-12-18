@@ -10,6 +10,8 @@ const MESSAGES = {
   own_profile: 'Impossible sur votre propre compte ou sur un autre administrateur.', rate_limited: 'Trop d\'essais. Réessayez dans quelques minutes.',
   review_changed: 'Cette fiche vient d\'être modifiée. Elle a été relue : vérifiez-la avant de décider.', siret_check_required: 'Contrôlez d\'abord le SIRET.',
   authorization_check_required: 'Contrôlez d\'abord l\'autorisation professionnelle.', authorization_document_required: 'Demandez d\'abord le justificatif de l\'autorisation.',
+  self_review: 'C\'est un établissement que vous gérez : un autre administrateur doit le traiter.', exempt_test: 'Établissement de démonstration : aucune décision Kbis possible.',
+  document_required: 'Aucun Kbis transmis : impossible de décider.', siret_already_approved_elsewhere: 'Ce SIRET est déjà validé sur une autre fiche. Vérifiez avant de valider.',
   network: 'Connexion impossible. Vérifiez votre réseau.', missing: 'Cette partie n\'est pas encore installée sur le serveur.',
 }
 export class ApiError extends Error {
@@ -83,6 +85,7 @@ export function usePages(fetchPage, deps, size) {
   useEffect(() => { load(true); return () => { run.current++ } }, [load])
   return { ...s, next: () => load(false), reload: () => load(true) }
 }
+
 
 /** Fichier privé : lu avec l'identité de l'administrateur, gardé en mémoire seulement. */
 export async function privateFile(bucket, path) {

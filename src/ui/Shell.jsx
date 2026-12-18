@@ -12,7 +12,7 @@ const Overview = createContext(null)
 export const useOverview = () => useContext(Overview)
 const MENU = [
   ['', [['/', 'gauge', 'Cockpit'], ['/alertes', 'bell', 'Alertes', 'alerts']]],
-  ['Clients', [['/clients', 'users', 'Fichier clients'], ['/prestataires', 'brief', 'Fiches à valider', 'presta'], ['/signalements', 'flag', 'Signalements', 'reports'], ['/boite', 'inbox', 'Boîte de réception', 'support']]],
+  ['Clients', [['/clients', 'users', 'Fichier clients'], ['/prestataires', 'brief', 'Fiches à valider', 'presta'], ['/kbis', 'store', 'Kbis commerçants', 'kbis'], ['/signalements', 'flag', 'Signalements', 'reports'], ['/boite', 'inbox', 'Boîte de réception', 'support']]],
   ['Activité', [['/contenus', 'live', 'LIVE et publications'], ['/reservations', 'calendar', 'Réservations']]],
   ['Argent', [['/boost', 'rocket', 'BOOST'], ['/noya-plus', 'star', 'NOYA+', 'appeals'], ['/couts', 'coin', 'Coûts']]],
   ['Technique', [['/technique', 'server', 'Supabase et serveur'], ['/plantages', 'bug', 'Plantages']]],
@@ -23,7 +23,9 @@ const TABS = [['/', 'gauge', 'Cockpit'], ['/alertes', 'bell', 'Alertes', 'alerts
 export default function Shell({ children }) {
   const q = useLive(() => rpc('cockpit_overview'), [], 15_000), [open, setOpen] = useState(false), [search, setSearch] = useState(false), path = useLocation().pathname
   const a = q.data?.health.alerts ?? {}, alerts = (a.critical ?? 0) + (a.warn ?? 0), level = a.critical ? 'critical' : a.warn ? 'warn' : 'ok'
-  const todo = { ...(q.data?.todo ?? {}), alerts }
+  // Kbis commerçants à vérifier : compté à part tant que cockpit_overview ne le renvoie pas.
+  const kbis = useLive(() => rpc('admin_kbis_list', { p_status: 'pending' }).then((l) => l.length), [], 60_000)
+  const todo = { ...(q.data?.todo ?? {}), alerts, kbis: kbis.data ?? 0 }
   const badge = (k) => k && todo[k] > 0 && <span className={`badge ${k === 'alerts' && a.critical ? 'bad' : ''}`}>{todo[k]}</span>
   useEffect(() => { setOpen(false); scrollTo(0, 0) }, [path])
   useEffect(() => { document.title = `${alerts ? `(${alerts}) ` : ''}NOYA LIVE Cockpit` }, [alerts])
